@@ -1,0 +1,164 @@
+================================================================================
+                    FAIRTRUST AI - QUICK START GUIDE
+================================================================================
+
+1. INSTALL & SETUP
+   ─────────────────────────────────────────────────────────────────────────
+   npm install
+   cp .env.example .env.local
+   [Add your Firebase credentials to .env.local]
+
+2. START DEVELOPMENT
+   ─────────────────────────────────────────────────────────────────────────
+   npm run dev
+   → Open http://localhost:3000
+
+3. KEY FILES TO KNOW
+   ─────────────────────────────────────────────────────────────────────────
+   app/layout.tsx          Root layout with providers
+   app/globals.css         Theme colors and global styles
+   tailwind.config.js      Color and spacing configuration
+   
+   components/navbar.tsx           Common header (all pages)
+   components/footer.tsx           Common footer (all pages)
+   components/main-layout.tsx      Public pages wrapper
+   components/dashboard-layout.tsx Dashboard wrapper
+   components/protected-route.tsx  Auth protection
+
+4. COLORS (Use EVERYWHERE)
+   ─────────────────────────────────────────────────────────────────────────
+   Headings:        text-primary-800 (Navy Blue)
+   Links:           text-primary-blue (Bright Blue)
+   CTA Buttons:     bg-gradient-to-r from-accent-500 to-accent-600 (Gold)
+   Success:         bg-green-50 text-green-700
+   Warning:         bg-yellow-50 text-yellow-700
+   Error:           bg-red-50 text-red-700
+
+5. TYPOGRAPHY (ALWAYS SAME)
+   ─────────────────────────────────────────────────────────────────────────
+   Font: Segoe UI (NO custom fonts)
+   
+   h1:   text-5xl font-bold text-primary-800
+   h2:   text-3xl font-bold text-primary-800
+   h3:   text-2xl font-bold text-primary-800
+   body: text-base text-foreground
+
+6. CREATE NEW PUBLIC PAGE
+   ─────────────────────────────────────────────────────────────────────────
+   // app/new-page/page.tsx
+   import { MainLayout } from '@/components/main-layout';
+   
+   export default function NewPage() {
+     return (
+       <MainLayout>
+         <div className="py-20 px-4">
+           <div className="container">
+             <h1 className="text-4xl font-bold text-primary-800">Title</h1>
+           </div>
+         </div>
+       </MainLayout>
+     );
+   }
+
+7. CREATE NEW DASHBOARD PAGE
+   ─────────────────────────────────────────────────────────────────────────
+   // app/dashboard/feature/page.tsx
+   import { ProtectedRoute } from '@/components/protected-route';
+   import { DashboardLayout } from '@/components/dashboard-layout';
+   
+   export default function Feature() {
+     return (
+       <ProtectedRoute>
+         <DashboardLayout>
+           {/* Your content */}
+         </DashboardLayout>
+       </ProtectedRoute>
+     );
+   }
+
+8. COMMON PATTERNS
+   ─────────────────────────────────────────────────────────────────────────
+   
+   Primary Button:
+   <button class="bg-gradient-to-r from-accent-500 to-accent-600 text-white 
+                  hover:-translate-y-1 transition-all px-8 py-3 rounded-lg">
+     Action
+   </button>
+   
+   Card:
+   <div class="bg-white border border-border rounded-2xl p-6 hover:shadow-lg">
+     Content
+   </div>
+   
+   Form Input:
+   <input class="w-full px-4 py-3 border border-border rounded-lg 
+                 focus:ring-2 focus:ring-primary-blue focus:border-transparent" />
+
+9. SPACING SCALE (NEVER use arbitrary values)
+   ─────────────────────────────────────────────────────────────────────────
+   ✅ CORRECT:   p-4, p-6, p-8, gap-4, gap-6, m-4, mx-2
+   ❌ WRONG:     p-[23px], gap-[15px], m-[10px]
+
+10. DEPLOYMENT
+    ─────────────────────────────────────────────────────────────────────────
+    npm run build
+    npm run start
+    
+    Or use Vercel:
+    - Connect GitHub repo to vercel.com
+    - Add environment variables
+    - Push to deploy automatically
+
+11. DOCUMENTATION
+    ─────────────────────────────────────────────────────────────────────────
+    SETUP.md                Getting started and config
+    THEME_GUIDE.md          Design system details
+    STYLING_CHEATSHEET.md   Quick styling patterns
+    CONVERSION_SUMMARY.md   What was built
+    DOCUMENTATION_INDEX.md  All docs overview
+
+12. KEY SHORTCUTS
+    ─────────────────────────────────────────────────────────────────────────
+    npm run dev    Start development (HMR enabled)
+    npm run build  Build for production
+    npm run start  Start production
+    npm run lint   Check code quality
+
+13. AUTHENTICATION
+    ─────────────────────────────────────────────────────────────────────────
+    Public pages:     /, /about, /contact (no auth needed)
+    Auth pages:       /login, /signup
+    Protected pages:  /dashboard/* (require login)
+    
+    Use useAuth() hook from @/lib/auth-context
+    Protected routes auto-redirect to login
+
+14. API CALLS
+    ─────────────────────────────────────────────────────────────────────────
+    import { apiClient } from '@/lib/api';
+    
+    const data = await apiClient.get('/endpoint');
+    const result = await apiClient.post('/endpoint', { data });
+    
+    Auth token automatically included!
+
+15. REMEMBER
+    ─────────────────────────────────────────────────────────────────────────
+    ✅ Use same 3 colors everywhere
+    ✅ Use same font everywhere (Segoe UI)
+    ✅ Use Tailwind utilities (no custom CSS)
+    ✅ Use semantic color names (primary-800, accent-500)
+    ✅ Use Tailwind spacing scale (p-4, p-6, p-8)
+    ✅ Wrap public pages with MainLayout
+    ✅ Wrap dashboard pages with ProtectedRoute + DashboardLayout
+    ✅ Reference STYLING_CHEATSHEET.md for patterns
+    
+    ❌ Don't use arbitrary values (p-[23px])
+    ❌ Don't create custom CSS
+    ❌ Don't use multiple fonts
+    ❌ Don't use hardcoded colors (#fff, #000)
+    ❌ Don't skip auth protection on dashboard
+
+================================================================================
+                        Get started: npm run dev
+================================================================================
